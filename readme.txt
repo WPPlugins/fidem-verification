@@ -4,7 +4,7 @@ Tags: woocommerce, verification, ai agents, trust, merchant
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ The agent looks up your domain at Fidem (by API or MCP) or reads your signed fil
 
 = Is my data sent anywhere? =
 
-Only your own domain name, to check your status at Fidem. See External services below.
+Only your own domain name, to check your status at Fidem and, when you press «Look at my shop», to make your free report. See External services below.
 
 == External services ==
 
@@ -57,10 +57,15 @@ This plugin connects to Fidem (fidemcheck.com), the verifier that issues the sig
 * When an agent requests `/.well-known/merchant-verification.json` on your site, it is redirected to `https://fidemcheck.com/v/your-domain/merchant-verification.json`.
 * To keep the copy of your signed identity (IETF format) that your site serves at `/.well-known/merchant-identity.json`, the plugin downloads it from `https://fidemcheck.com/v/your-domain/merchant-identity.json` in the same background check. Only your domain name is sent.
 
+* **Free report:** only when an admin presses «Look at my shop» or «Look again» on the plugin settings page, the plugin sends your domain name to `https://fidemcheck.com/api/v1/informe/plugin` (JSON). Fidem reads your public pages as any visitor would and returns five results and a private link to the full report. Nothing else is sent.
+
 Fidem terms of service: https://fidemcheck.com/legal-notice.html
 Fidem privacy policy: https://fidemcheck.com/privacy.html
 
 == Changelog ==
+
+= 0.4.0 =
+* New on the settings page: a free report on whether an AI agent can buy in your shop, with five questions and a link to the full report. It only runs when you press the button.
 
 = 0.3.2 =
 * The seal is drawn inside your page instead of loading an image from fidemcheck.com: your visitors' browsers never contact Fidem, and the seal never shows as a broken image.

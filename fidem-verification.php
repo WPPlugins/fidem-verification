@@ -3,7 +3,7 @@
  * Plugin Name:       Fidem Verification
  * Plugin URI:        https://fidemcheck.com/para-tiendas.html
  * Description:       Verify your shop with Fidem without touching DNS: proves you control the domain, links your signed Merchant Verification File (MVF) and shows the Fidem seal only while your shop is verified. Works with WooCommerce and any WordPress site.
- * Version:           0.3.2
+ * Version:           0.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Fidem
@@ -23,15 +23,16 @@
  *      not need another DNS record.
  *   3. Optionally shows the Fidem seal in the footer, or wherever you put the [fidem_sello] shortcode, only while Fidem says
  *      your shop is verified. The status is refreshed in the background about once an hour; your pages never wait for Fidem.
- * It sends nothing about your customers or orders to anyone. The only outgoing request is the public status lookup of your own
- * domain (https://fidemcheck.com/v/<your domain>).
+ *   4. On the settings page, a free report on whether an AI agent can buy in your shop, only when you press the button.
+ * It sends nothing about your customers or orders to anyone. The only outgoing requests are the public status lookup of your own
+ * domain (https://fidemcheck.com/v/<your domain>) and, when you ask for it, the free report of your own domain.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FIDEM_VERSION', '0.3.2' );
+define( 'FIDEM_VERSION', '0.4.0' );
 define( 'FIDEM_HOST', 'fidemcheck.com' );
 
 /** Host of this site, without www. */
@@ -434,6 +435,80 @@ function fidem_limpia_si_no( $v ) {
 	return '1' === (string) $v ? '1' : '0';
 }
 
+/**
+ * Free report «Can an AI agent buy in your shop?» (0.4.0). Only when an admin presses the button: sends the domain name,
+ * nothing else. Fidem makes the report in the background; the plugin saves the answer and asks again on the next press.
+ */
+function fidem_informe_guardado() {
+	$g = get_option( 'fidem_informe', array() );
+	return is_array( $g ) ? $g : array();
+}
+
+function fidem_pide_informe() {
+	$r = wp_remote_post(
+		'https://' . FIDEM_HOST . '/api/v1/informe/plugin',
+		array(
+			'timeout' => 10,
+			'headers' => array( 'Content-Type' => 'application/json', 'User-Agent' => 'FidemWordPress/' . FIDEM_VERSION ),
+			'body'    => wp_json_encode( array( 'dominio' => fidem_dominio() ) ),
+		)
+	);
+	if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
+		return array( 'estado' => 'error' );
+	}
+	$d = json_decode( (string) wp_remote_retrieve_body( $r ), true );
+	if ( ! is_array( $d ) || ! isset( $d['estado'] ) ) {
+		return array( 'estado' => 'error' );
+	}
+	$limpio = array( 'estado' => 'listo' === $d['estado'] ? 'listo' : 'en_curso' );
+	if ( 'listo' === $limpio['estado'] ) {
+		$url = isset( $d['url'] ) ? (string) $d['url'] : '';
+		$limpio['url']       = 0 === strpos( $url, 'https://' . FIDEM_HOST . '/informe/' ) ? $url : '';
+		$limpio['hecho']     = isset( $d['hecho'] ) ? substr( (string) $d['hecho'], 0, 10 ) : '';
+		$limpio['preguntas'] = array();
+		foreach ( (array) ( isset( $d['preguntas'] ) ? $d['preguntas'] : array() ) as $q ) {
+			if ( is_array( $q ) && isset( $q['clave'], $q['estado'] ) ) {
+				$limpio['preguntas'][ sanitize_key( $q['clave'] ) ] = sanitize_key( $q['estado'] );
+			}
+		}
+	}
+	update_option( 'fidem_informe', $limpio, false );
+	return $limpio;
+}
+
+function fidem_informe_html( $inf ) {
+	$titulos = array(
+		'entrar'      => __( 'Can agents get in?', 'fidem-verification' ),
+		'producto'    => __( 'Does it understand what you sell and at what price?', 'fidem-verification' ),
+		'quien'       => __( 'Does it know who you are?', 'fidem-verification' ),
+		'condiciones' => __( 'Does it find your terms?', 'fidem-verification' ),
+		'pago'        => __( 'Is it ready to pay with agents?', 'fidem-verification' ),
+	);
+	$estados = array(
+		'bien'     => __( 'Good', 'fidem-verification' ),
+		'mejorar'  => __( 'To improve', 'fidem-verification' ),
+		'falla'    => __( 'Fails', 'fidem-verification' ),
+		'sin_dato' => __( 'No data', 'fidem-verification' ),
+	);
+	$h = '';
+	if ( isset( $inf['estado'] ) && 'listo' === $inf['estado'] && ! empty( $inf['preguntas'] ) ) {
+		$h .= '<table class="widefat striped" style="max-width:640px"><tbody>';
+		foreach ( $titulos as $clave => $titulo ) {
+			$e  = isset( $inf['preguntas'][ $clave ] ) ? $inf['preguntas'][ $clave ] : 'sin_dato';
+			$h .= '<tr><td>' . esc_html( $titulo ) . '</td><td><strong>' . esc_html( isset( $estados[ $e ] ) ? $estados[ $e ] : $estados['sin_dato'] ) . '</strong></td></tr>';
+		}
+		$h .= '</tbody></table>';
+		if ( ! empty( $inf['url'] ) ) {
+			$h .= '<p><a href="' . esc_url( $inf['url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'See the full report, with what to fix in each point (in Spanish)', 'fidem-verification' ) . '</a></p>';
+		}
+	} elseif ( isset( $inf['estado'] ) && 'en_curso' === $inf['estado'] ) {
+		$h .= '<p>' . esc_html__( 'Fidem is looking at your shop. It takes about a minute: press the button again.', 'fidem-verification' ) . '</p>';
+	} elseif ( isset( $inf['estado'] ) && 'error' === $inf['estado'] ) {
+		$h .= '<p>' . esc_html__( 'Fidem could not be reached just now. Try again in a few minutes.', 'fidem-verification' ) . '</p>';
+	}
+	return $h;
+}
+
 function fidem_pagina() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -451,12 +526,17 @@ function fidem_pagina() {
 		'unknown'           => __( 'Fidem could not be reached just now. Try again in a few minutes.', 'fidem-verification' ),
 	);
 	$texto  = isset( $textos[ $estado ] ) ? $textos[ $estado ] : $textos['not_verified'];
+	$inf    = ( isset( $_GET['fidem_informe'] ) && check_admin_referer( 'fidem_informe' ) ) ? fidem_pide_informe() : fidem_informe_guardado(); // phpcs:ignore WordPress.Security.NonceVerification -- checked by check_admin_referer
 	?>
 	<div class="wrap">
 		<h1>Fidem</h1>
 		<p><?php echo esc_html( sprintf( /* translators: %s: domain */ __( 'Verification of %s for AI agents.', 'fidem-verification' ), $d ) ); ?></p>
 		<div class="notice notice-<?php echo 'verified' === $estado ? 'success' : 'info'; ?> inline"><p><?php echo esc_html( $texto ); ?></p></div>
 		<p><a class="button" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'fidem_mirar', '1' ), 'fidem_mirar' ) ); ?>"><?php esc_html_e( 'Check status now', 'fidem-verification' ); ?></a></p>
+		<h2><?php esc_html_e( 'Can an AI agent buy in your shop?', 'fidem-verification' ); ?></h2>
+		<p><?php esc_html_e( 'A free report on five questions: whether agents can get in, read your products and prices, know who you are, find your terms and pay. Fidem looks at your public pages only.', 'fidem-verification' ); ?></p>
+		<?php echo fidem_informe_html( $inf ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
+		<p><a class="button button-primary" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'fidem_informe', '1' ), 'fidem_informe' ) ); ?>"><?php echo esc_html( empty( $inf ) ? __( 'Look at my shop', 'fidem-verification' ) : __( 'Look again', 'fidem-verification' ) ); ?></a></p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'fidem' ); ?>
 			<table class="form-table" role="presentation">
@@ -498,6 +578,7 @@ function fidem_desinstala() {
 	delete_option( 'fidem_mia' );
 	delete_option( 'fidem_midd' );
 	delete_option( 'fidem_clave' );
+	delete_option( 'fidem_informe' );
 	delete_transient( 'fidem_estado' );   // versión 0.1.0
 	delete_transient( 'fidem_intento' );
 	wp_clear_scheduled_hook( 'fidem_refresca' );

@@ -57,3 +57,48 @@ msgstr "Enseñar el sello de Fidem en el pie mientras la tienda esté verificada
 msgid "Or put the shortcode [fidem_sello] where you want it."
 msgstr "O pon el código corto [fidem_sello] donde quieras."
 
+msgid "Can agents get in?"
+msgstr "¿Te dejan entrar?"
+
+msgid "Does it understand what you sell and at what price?"
+msgstr "¿Entiende qué vendes y a qué precio?"
+
+msgid "Does it know who you are?"
+msgstr "¿Sabe quién eres?"
+
+msgid "Does it find your terms?"
+msgstr "¿Encuentra tus condiciones?"
+
+msgid "Is it ready to pay with agents?"
+msgstr "¿Está lista para pagar con agentes?"
+
+msgid "Good"
+msgstr "Bien"
+
+msgid "To improve"
+msgstr "A mejorar"
+
+msgid "Fails"
+msgstr "Falla"
+
+msgid "No data"
+msgstr "Sin dato"
+
+msgid "See the full report, with what to fix in each point (in Spanish)"
+msgstr "Ver el informe completo, con lo que hay que arreglar en cada punto"
+
+msgid "Fidem is looking at your shop. It takes about a minute: press the button again."
+msgstr "Fidem está mirando tu tienda. Tarda más o menos un minuto: vuelve a pulsar el botón."
+
+msgid "Can an AI agent buy in your shop?"
+msgstr "¿Puede un agente de IA comprar en tu tienda?"
+
+msgid "A free report on five questions: whether agents can get in, read your products and prices, know who you are, find your terms and pay. Fidem looks at your public pages only."
+msgstr "Un informe gratis con cinco preguntas: si los agentes pueden entrar, leer tus productos y precios, saber quién eres, encontrar tus condiciones y pagar. Fidem solo mira tus páginas públicas."
+
+msgid "Look at my shop"
+msgstr "Mirar mi tienda"
+
+msgid "Look again"
+msgstr "Volver a mirar"
+
