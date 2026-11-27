@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Fidem Verification
+ * Plugin Name:       Fidem: AI Agent Check for WooCommerce
  * Plugin URI:        https://fidemcheck.com/para-tiendas.html
- * Description:       Verify your shop with Fidem without touching DNS: proves you control the domain, links your signed Merchant Verification File (MVF) and shows the Fidem seal only while your shop is verified. Works with WooCommerce and any WordPress site.
- * Version:           0.4.0
+ * Description:       Free report on whether an AI agent can buy in your shop. Verify your shop with Fidem without touching DNS: proves you control the domain, links your signed Merchant Verification File (MVF) and shows the Fidem seal only while your shop is verified. Works with WooCommerce and any WordPress site.
+ * Version:           0.4.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Fidem
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FIDEM_VERSION', '0.4.0' );
+define( 'FIDEM_VERSION', '0.4.1' );
 define( 'FIDEM_HOST', 'fidemcheck.com' );
 
 /** Host of this site, without www. */

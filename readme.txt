@@ -1,16 +1,18 @@
-=== Fidem Verification ===
+=== Fidem: AI Agent Check for WooCommerce ===
 Contributors: fidemcheck
-Tags: woocommerce, verification, ai agents, trust, merchant
+Tags: ai agents, chatgpt, agentic commerce, woocommerce, verification
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let AI shopping agents check who is behind your shop. Prove your domain without touching DNS and link your signed verification file.
+Free report: can an AI agent like ChatGPT buy in your shop? Then prove who runs it with a signed file that agents can check.
 
 == Description ==
+
+**Can an AI agent buy in your shop?** Press one button in the plugin settings and Fidem answers five questions for free: whether agents such as ChatGPT, Claude or Perplexity can get in, read your products and prices, know which company runs the shop, find your return terms and pay. You get the result in your dashboard and a full report with what to fix, in steps you can forward to whoever runs your site.
 
 AI agents are starting to buy for people. Before paying, an agent needs to know which company is behind a shop, and a copied legal notice proves nothing. Fidem verifies the company behind a domain and signs a Merchant Verification File (MVF), an open standard that any agent can check without calling Fidem.
 
@@ -63,6 +65,9 @@ Fidem terms of service: https://fidemcheck.com/legal-notice.html
 Fidem privacy policy: https://fidemcheck.com/privacy.html
 
 == Changelog ==
+
+= 0.4.1 =
+* New name, description and icons. No change in what the plugin does.
 
 = 0.4.0 =
 * New on the settings page: a free report on whether an AI agent can buy in your shop, with five questions and a link to the full report. It only runs when you press the button.
