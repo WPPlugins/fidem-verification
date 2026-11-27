@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+
+msgid "Verified by Fidem"
+msgstr "Verificada por Fidem"
+
+msgid "Your shop is verified by Fidem. The seal is showing where you enabled it."
+msgstr "Tu tienda está verificada por Fidem. El sello se ve donde lo hayas activado."
+
+msgid "Fidem has checked your domain and is reviewing your company. Nothing else to do here."
+msgstr "Fidem ya ha comprobado tu dominio y está revisando tu empresa. Aquí no tienes que hacer nada más."
+
+msgid "Your domain is proven on the Free plan. To get the signed file and the seal, switch to Verified in your Fidem account page."
+msgstr "Tu dominio está demostrado en el plan Gratis. Para tener el archivo firmado y el sello, pasa a Verificada en tu expediente de Fidem."
+
+msgid "Not verified yet. Paste your code below, save, and press «Check» in your Fidem account page."
+msgstr "Todavía sin verificar. Pega tu código abajo, guarda y pulsa «Comprobar» en tu expediente de Fidem."
+
+msgid "Fidem has revoked this verification. Check your email or write to hola@fidemcheck.com."
+msgstr "Fidem ha revocado esta verificación. Mira tu correo o escribe a hola@fidemcheck.com."
+
+msgid "The verification has expired. Fidem renews it every week; if it does not come back, check your account page."
+msgstr "La verificación ha caducado. Fidem la renueva cada semana; si no vuelve, mira tu expediente."
+
+msgid "Fidem could not be reached just now. Try again in a few minutes."
+msgstr "Ahora mismo no hemos podido consultar Fidem. Prueba otra vez en unos minutos."
+
+msgid "Verification of %s for AI agents."
+msgstr "Verificación de %s para agentes de IA."
+
+msgid "Check status now"
+msgstr "Comprobar el estado ahora"
+
+msgid "Sign-up code"
+msgstr "Código de alta"
+
+msgid "It is in the email Fidem sent you and in your account page. You can paste the whole line (fidem-verification=...)."
+msgstr "Está en el correo que te mandó Fidem y en tu expediente. Puedes pegar la línea entera (fidem-verificacion=...)."
+
+msgid "Fidem will find it at %s"
+msgstr "Fidem lo encontrará en %s"
+
+msgid "Signed file"
+msgstr "Archivo firmado"
+
+msgid "Publish your signed identity on your domain, so AI agents find it: /.well-known/merchant-verification.json (linked to Fidem) and /.well-known/merchant-identity.json (IETF format, served from your site)."
+msgstr "Publicar tu identidad firmada en tu dominio, para que la encuentren los agentes de IA: /.well-known/merchant-verification.json (enlazado con Fidem) y /.well-known/merchant-identity.json (formato del IETF, servido desde tu web)."
+
+msgid "Seal"
+msgstr "Sello"
+
+msgid "Show the Fidem seal in the footer while the shop is verified."
+msgstr "Enseñar el sello de Fidem en el pie mientras la tienda esté verificada."
+
+msgid "Or put the shortcode [fidem_sello] where you want it."
+msgstr "O pon el código corto [fidem_sello] donde quieras."
+
