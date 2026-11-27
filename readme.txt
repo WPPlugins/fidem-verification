@@ -4,7 +4,7 @@ Tags: ai agents, chatgpt, agentic commerce, woocommerce, verification
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,9 @@ Fidem terms of service: https://fidemcheck.com/legal-notice.html
 Fidem privacy policy: https://fidemcheck.com/privacy.html
 
 == Changelog ==
+
+= 0.4.2 =
+* The full report opens in English when your dashboard is not in Spanish.
 
 = 0.4.1 =
 * New name, description and icons. No change in what the plugin does.

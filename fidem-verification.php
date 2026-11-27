@@ -3,7 +3,7 @@
  * Plugin Name:       Fidem: AI Agent Check for WooCommerce
  * Plugin URI:        https://fidemcheck.com/para-tiendas.html
  * Description:       Free report on whether an AI agent can buy in your shop. Verify your shop with Fidem without touching DNS: proves you control the domain, links your signed Merchant Verification File (MVF) and shows the Fidem seal only while your shop is verified. Works with WooCommerce and any WordPress site.
- * Version:           0.4.1
+ * Version:           0.4.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Fidem
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FIDEM_VERSION', '0.4.1' );
+define( 'FIDEM_VERSION', '0.4.2' );
 define( 'FIDEM_HOST', 'fidemcheck.com' );
 
 /** Host of this site, without www. */
@@ -463,6 +463,9 @@ function fidem_pide_informe() {
 	$limpio = array( 'estado' => 'listo' === $d['estado'] ? 'listo' : 'en_curso' );
 	if ( 'listo' === $limpio['estado'] ) {
 		$url = isset( $d['url'] ) ? (string) $d['url'] : '';
+		if ( 0 !== strpos( (string) get_locale(), 'es' ) && isset( $d['url_en'] ) ) {   // the full report in English when the dashboard is not in Spanish
+			$url = (string) $d['url_en'];
+		}
 		$limpio['url']       = 0 === strpos( $url, 'https://' . FIDEM_HOST . '/informe/' ) ? $url : '';
 		$limpio['hecho']     = isset( $d['hecho'] ) ? substr( (string) $d['hecho'], 0, 10 ) : '';
 		$limpio['preguntas'] = array();
@@ -499,7 +502,7 @@ function fidem_informe_html( $inf ) {
 		}
 		$h .= '</tbody></table>';
 		if ( ! empty( $inf['url'] ) ) {
-			$h .= '<p><a href="' . esc_url( $inf['url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'See the full report, with what to fix in each point (in Spanish)', 'fidem-verification' ) . '</a></p>';
+			$h .= '<p><a href="' . esc_url( $inf['url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'See the full report, with what to fix in each point', 'fidem-verification' ) . '</a></p>';
 		}
 	} elseif ( isset( $inf['estado'] ) && 'en_curso' === $inf['estado'] ) {
 		$h .= '<p>' . esc_html__( 'Fidem is looking at your shop. It takes about a minute: press the button again.', 'fidem-verification' ) . '</p>';

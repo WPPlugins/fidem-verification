@@ -84,7 +84,7 @@ msgstr "Falla"
 msgid "No data"
 msgstr "Sin dato"
 
-msgid "See the full report, with what to fix in each point (in Spanish)"
+msgid "See the full report, with what to fix in each point"
 msgstr "Ver el informe completo, con lo que hay que arreglar en cada punto"
 
 msgid "Fidem is looking at your shop. It takes about a minute: press the button again."
